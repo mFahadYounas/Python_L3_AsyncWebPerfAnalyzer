@@ -1,0 +1,16 @@
+name,link
+DummyJSON Test,https://dummyjson.com/test
+DummyJSON Carts,https://dummyjson.com/carts
+DummyJSON Cart 1,https://dummyjson.com/carts/1
+JSONPlaceholder Todo 1,https://jsonplaceholder.typicode.com/todos/1
+JSONPlaceholder Post 1 Comments,https://jsonplaceholder.typicode.com/posts/1/comments
+JSONPlaceholder Comments by Post,https://jsonplaceholder.typicode.com/comments?postId=1
+FakeStore Product 1,https://fakestoreapi.com/products/1
+FakeStore All Products,https://fakestoreapi.com/products
+FakeStore All Users,https://fakestoreapi.com/users
+PokeAPI Ditto,https://pokeapi.co/api/v2/pokemon/ditto
+PokeAPI Charmander,https://pokeapi.co/api/v2/pokemon/charmander
+PokeAPI Magmar,https://pokeapi.co/api/v2/pokemon/magmar
+PokeAPI Aegislash Species,https://pokeapi.co/api/v2/pokemon-species/aegislash
+PokeAPI Type 3,https://pokeapi.co/api/v2/type/3
+PokeAPI All Pokemon,https://pokeapi.co/api/v2/pokemon?limit=100000&offset=0
