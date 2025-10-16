@@ -12,7 +12,7 @@ async def fetch_data(id):
 async def new_main():
     async with asyncio.TaskGroup() as tg:
         task = tg.create_task(fetch_data(1))
-    result = task.result()
+    result = task.result()  # result is guaranteed here
 
     print(result)
 
@@ -22,10 +22,10 @@ async def main():
 
     async with aiohttp.ClientSession() as session:
         task = asyncio.create_task(session.get(link_list[0]))
-        result = await task
+        result = await task  # Bringing this await statement for task outside the context would mean connection is closed, data cannot be awaited
 
     print(await result.json())
 
 
 if __name__ == "__main__":
-    asyncio.run(new_main())
+    asyncio.run(main())
