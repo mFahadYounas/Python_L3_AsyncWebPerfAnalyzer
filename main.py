@@ -1,5 +1,5 @@
 def main():
-    print("Hello from python-l3-asyncwebperfanalyzer!")
+    pass
 
 
 if __name__ == "__main__":
