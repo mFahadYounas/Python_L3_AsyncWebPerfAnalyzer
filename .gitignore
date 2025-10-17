@@ -11,3 +11,6 @@ wheels/
 
 # Storage
 storage/*
+
+# Profiling
+py_spy_profile.svg
