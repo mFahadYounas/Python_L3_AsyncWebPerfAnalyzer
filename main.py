@@ -9,6 +9,10 @@ import time
 import pstats
 import cProfile
 
+"""
+    Time Complexity: A task is created for each link hence, O(n) where n is number of links is the runtime complexity
+"""
+
 
 async def main():
     link_list = load_links_csv("assets/links_for_project.csv")
