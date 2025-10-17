@@ -1,15 +1,20 @@
-from src.utils import load_links_csv, link_batch_gen, create_storage, save_content
+from src.utils import (
+    load_links_csv,
+    link_batch_gen,
+    create_storage,
+    save_content,
+    log_perf_stats,
+)
 import asyncio
 from asyncio import Task
 from aiohttp import ClientSession, ClientResponse
 import time
 
 
-async def fetch_link(session: ClientSession, link: str):
-    start = time.perf_counter()
+async def fetch_link(session: ClientSession, link: str, stats_list_out: list[float]):
+    stats_list_out[0] = time.perf_counter()
     result = await session.get(link)
-    end = time.perf_counter()
-    print(f"Time to fetch link {link} = {end - start}s")
+    stats_list_out[1] = time.perf_counter()
     return result
 
 
@@ -19,11 +24,17 @@ async def fetch_link_batch(
     num_of_tasks = 1
     tasks: list[Task[ClientResponse]] = []
     status_codes = {}
+    fetch_perf_stats: list[float] = [0.0, 0.0]
     try:
         async with asyncio.TaskGroup() as tg:
             for link in link_list:
                 if num_of_tasks <= max_tasks:
-                    task = tg.create_task(fetch_link(session, link))
+                    task = tg.create_task(fetch_link(session, link, fetch_perf_stats))
+                    task.add_done_callback(
+                        lambda _: log_perf_stats(
+                            link, fetch_perf_stats[0], fetch_perf_stats[1]
+                        )
+                    )
                     tasks.append(task)
                     num_of_tasks += 1
                 else:

@@ -35,3 +35,7 @@ def save_content(content: dict, file_name: str):
             json.dump(content, jf, indent=2)
     except FileNotFoundError:
         print("Storage file not found!")
+
+
+def log_perf_stats(link: str, start: float, end: float):
+    print(f"link = {link} Time taken = {end - start}s")
