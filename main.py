@@ -3,9 +3,11 @@ from src.utils import (
     link_batch_gen,
     fetch_link_batch,
 )
-import asyncio
 from aiohttp import ClientSession
+import asyncio
 import time
+import pstats
+import cProfile
 
 
 async def main():
@@ -28,4 +30,8 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    with cProfile.Profile() as profile:
+        asyncio.run(main())
+
+    results = pstats.Stats(profile)
+    results.dump_stats("cprof_main.prof")

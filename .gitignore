@@ -14,3 +14,4 @@ storage/*
 
 # Profiling
 py_spy_profile.svg
+cprof_main.prof
