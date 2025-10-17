@@ -1,9 +1,8 @@
-from src.utils import load_links_csv, link_batch_gen
+from src.utils import load_links_csv, link_batch_gen, create_storage, save_content
 import asyncio
 from asyncio import Task
 from aiohttp import ClientSession, ClientResponse
 import time
-import json
 
 
 async def fetch_link(session: ClientSession, link: str):
@@ -19,7 +18,7 @@ async def fetch_link_batch(
 ):
     num_of_tasks = 1
     tasks: list[Task[ClientResponse]] = []
-    json_responses = []
+    status_codes = {}
     try:
         async with asyncio.TaskGroup() as tg:
             for link in link_list:
@@ -32,11 +31,12 @@ async def fetch_link_batch(
 
         for task in tasks:
             result = task.result()
-            json_data = await result.json()
-            json_responses.append(json_data)
+            status_code = result.status
+            str_url = str(result.real_url)
+            status_codes[str_url] = status_code
 
-        with open(f"storage/json_batch_{batch_num}.json", "w") as jf:
-            json.dump(json_responses, jf, indent=2)
+        create_storage("storage")
+        save_content(status_codes, f"storage/status_code_per_link_{batch_num}.json")
 
     except ExceptionGroup as eg:
         for exc in eg.exceptions:

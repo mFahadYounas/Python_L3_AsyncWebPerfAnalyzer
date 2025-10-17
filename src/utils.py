@@ -1,5 +1,6 @@
 import csv
 import os
+import json
 
 
 def load_links_csv(filename: str):
@@ -23,16 +24,14 @@ def link_batch_gen(link_list: list[str], max_batch_size: int):
         i += max_batch_size
 
 
-def create_storage(folder_name: str, storage_file_name: str):
+def create_storage(folder_name: str):
     if not os.path.exists(f"{folder_name}"):
         os.mkdir(folder_name)
-    with open(f"{folder_name}/{storage_file_name}.txt", "w") as f:
-        f.write("")
 
 
-def save_text_content(content: str, file_name: str):
+def save_content(content: dict, file_name: str):
     try:
-        with open(file_name, "a") as tf:
-            tf.write(content)
+        with open(file_name, "w") as jf:
+            json.dump(content, jf, indent=2)
     except FileNotFoundError:
         print("Storage file not found!")
