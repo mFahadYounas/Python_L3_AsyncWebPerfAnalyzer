@@ -6,6 +6,14 @@ import time
 import json
 
 
+async def fetch_link(session: ClientSession, link: str):
+    start = time.perf_counter()
+    result = await session.get(link)
+    end = time.perf_counter()
+    print(f"Time to fetch link {link} = {end - start}s")
+    return result
+
+
 async def fetch_link_batch(
     link_list: list[str], max_tasks: int, session: ClientSession, batch_num: int
 ):
@@ -16,7 +24,7 @@ async def fetch_link_batch(
         async with asyncio.TaskGroup() as tg:
             for link in link_list:
                 if num_of_tasks <= max_tasks:
-                    task = tg.create_task(session.get(link))
+                    task = tg.create_task(fetch_link(session, link))
                     tasks.append(task)
                     num_of_tasks += 1
                 else:
